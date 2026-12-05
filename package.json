@@ -1,0 +1,27 @@
+﻿{
+    "version":  "1.0.0",
+    "description":  "",
+    "main":  "index.js",
+    "scripts":  {
+                    "start":  "node server.js",
+                    "dev":  "node --watch server.js"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/jorsen/stocks-guru.git"
+                   },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "bugs":  {
+                 "url":  "https://github.com/jorsen/stocks-guru/issues"
+             },
+    "homepage":  "https://github.com/jorsen/stocks-guru#readme",
+    "dependencies":  {
+                         "lightweight-charts":  "^5.3.0"
+                     },
+    "type":  "module",
+    "name":  "stocks-guru"
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stocks Guru | Real-time Chart Analysis</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> STOCKS<b>GURU</b></div>
+    <div class="search">
+      <input id="search" type="text" placeholder="Search any stock worldwide: AAPL, Toyota, Reliance, HSBC…" autocomplete="off" spellcheck="false" />
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+    <div class="top-right">
+      <label class="refresh">Refresh
+        <select id="refreshSel">
+          <option value="5">5s</option>
+          <option value="10" selected>10s</option>
+          <option value="30">30s</option>
+          <option value="60">60s</option>
+          <option value="0">Paused</option>
+        </select>
+      </label>
+      <span id="liveDot" class="live-dot" title="Live updates"></span>
+      <span id="clock" class="clock"></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: Scanner -->
+    <aside class="panel scanner">
+      <div class="panel-head">
+        <h2>Opportunity Scanner</h2>
+        <span id="scanStatus" class="muted small"></span>
+      </div>
+      <div class="scan-controls">
+        <select id="presetSel" aria-label="Market"></select>
+        <select id="scanTf" aria-label="Scanner timeframe">
+          <option value="1d">Swing (Daily)</option>
+          <option value="1h">Short-term (1H)</option>
+          <option value="15m">Intraday (15m)</option>
+          <option value="1wk">Position (Weekly)</option>
+        </select>
+      </div>
+      <div class="scan-controls">
+        <div class="seg" id="dirFilter">
+          <button data-v="all" class="on">All</button>
+          <button data-v="long">Longs</button>
+          <button data-v="short">Shorts</button>
+        </div>
+        <select id="sortSel" aria-label="Sort">
+          <option value="edge">Sort: Best opportunity</option>
+          <option value="score">Sort: Signal strength</option>
+          <option value="gain">Sort: Potential gain</option>
+          <option value="chg">Sort: Day change</option>
+        </select>
+      </div>
+      <div class="scan-head"><span>Symbol</span><span>Price / Chg</span><span>Signal</span><span>Upside</span></div>
+      <div id="scanList" class="scan-list"></div>
+    </aside>
+
+    <!-- CENTER: Chart -->
+    <section class="panel chart-panel">
+      <div class="sym-head">
+        <div class="sym-id">
+          <div class="sym-line">
+            <h1 id="symTitle">—</h1>
+            <button id="starBtn" class="star" title="Add to My Watchlist">☆</button>
+            <span id="mktState" class="badge"></span>
+          </div>
+          <div id="symName" class="muted"></div>
+        </div>
+        <div class="sym-price">
+          <div id="price" class="price">—</div>
+          <div id="change" class="change"></div>
+        </div>
+        <div class="sym-stats" id="symStats"></div>
+      </div>
+      <div class="chart-toolbar">
+        <div class="seg" id="tfSeg">
+          <button data-tf="1m">1m</button>
+          <button data-tf="5m">5m</button>
+          <button data-tf="15m">15m</button>
+          <button data-tf="1h">1H</button>
+          <button data-tf="1d" class="on">1D</button>
+          <button data-tf="1wk">1W</button>
+        </div>
+        <div class="toggles" id="toggles">
+          <label><input type="checkbox" data-k="ema20" checked /><i style="background:#0ea5e9"></i>EMA 20</label>
+          <label><input type="checkbox" data-k="ema50" checked /><i style="background:#d97706"></i>EMA 50</label>
+          <label><input type="checkbox" data-k="ema200" checked /><i style="background:#8b5cf6"></i>EMA 200</label>
+          <label><input type="checkbox" data-k="vwap" checked /><i style="background:#db2777"></i>VWAP</label>
+          <label><input type="checkbox" data-k="bb" /><i class="dash"></i>Bollinger</label>
+          <label><input type="checkbox" data-k="levels" checked /><i style="background:#94a3b8"></i>S/R levels</label>
+          <label><input type="checkbox" data-k="plan" checked /><i style="background:#22c55e"></i>Trade plan</label>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div id="legend" class="legend"></div>
+        <div id="chart" class="chart"></div>
+        <div id="chartMsg" class="chart-msg" hidden></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Analysis -->
+    <aside class="panel analysis">
+      <div class="signal-card" id="signalCard">
+        <div class="signal-top">
+          <div>
+            <div class="muted small">Technical verdict · <span id="tfLabel">Daily</span></div>
+            <div id="signalLabel" class="signal-label">—</div>
+          </div>
+          <div class="grade-box"><div class="muted small">Setup grade</div><div id="grade" class="grade">-</div></div>
+        </div>
+        <div class="gauge" aria-hidden="true"><div class="gauge-mid"></div><div id="gaugeNeedle" class="gauge-needle"></div></div>
+        <div class="gauge-scale"><span>Strong sell</span><span id="scoreTxt">Score 0</span><span>Strong buy</span></div>
+        <div id="components" class="components"></div>
+      </div>
+
+      <section class="card">
+        <h3>Trade Plan <span id="planDir" class="pill"></span></h3>
+        <div id="planBody" class="plan"></div>
+      </section>
+
+      <section class="card">
+        <h3>Position Sizer</h3>
+        <div class="sizer">
+          <label>Account <input id="acct" type="number" min="0" step="100" value="10000" /></label>
+          <label>Risk / trade % <input id="riskPct" type="number" min="0.1" max="10" step="0.1" value="1" /></label>
+        </div>
+        <div id="sizerOut" class="kv"></div>
+      </section>
+
+      <section class="card">
+        <h3>Broker's Notes</h3>
+        <ul id="notes" class="notes"></ul>
+      </section>
+
+      <section class="card">
+        <h3>Key Levels</h3>
+        <div id="levels" class="levels"></div>
+      </section>
+
+      <section class="card">
+        <h3>Indicators</h3>
+        <div id="indicators" class="kv grid2"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="disclaimer">
+    Educational tool, not financial advice. Signals come from technical indicators only, ignore fundamentals and news, and can be wrong.
+    Data via Yahoo Finance; some exchanges are delayed 15–20 min. Always use a stop-loss and never risk money you can't afford to lose.
+  </footer>
+
+  <div id="toasts" class="toasts"></div>
+  <script src="/vendor/lightweight-charts.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

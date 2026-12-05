@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fundamentals Agent | Stocks Guru</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="page-predictions page-agent">
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> STOCKS<b>GURU</b></div>
+    <nav class="nav">
+      <a href="/">Trading desk</a>
+      <a href="/agent" class="on">Fundamentals agent</a>
+      <a href="/ipos">IPOs</a>
+      <a href="/predictions">Predictions</a>
+      <a href="/vul">VUL planner</a>
+    </nav>
+    <div class="top-right">
+      <span id="updated" class="muted small"></span>
+    </div>
+  </header>
+
+  <main class="pred-wrap agent-wrap">
+    <section class="pred-intro">
+      <h1>Fundamentals agent (the business and news behind the stock)</h1>
+      <p class="muted">
+        The agent reads the <b>business</b> (fundamentals: profits, growth, debt, valuation), the <b>latest news</b> and upcoming events,
+        and the <b>price chart</b>. It tells you what's likely coming, good and bad, and how to be ready for either.
+        Every outlook it gives is saved and graded a month later. When it gets one wrong, it works out <b>why</b>,
+        and patterns that keep failing become <b>lessons</b> it applies to its next calls.
+      </p>
+    </section>
+
+    <section class="card agent-pick">
+      <div class="agent-search">
+        <input id="sym" type="text" placeholder="Stock symbol, e.g. SM.PS, BDO.PS, AAPL" autocomplete="off" />
+        <button id="goBtn" class="btn primary">Analyze</button>
+        <button id="deepBtn" class="btn" data-tip="Claude searches the web for the latest news and writes a full report. Uses your Anthropic account (about $0.10–$0.50 per report).">🔎 Deep research with Claude</button>
+      </div>
+      <div id="chips" class="agent-chips"></div>
+      <div id="llmNote" class="muted small"></div>
+    </section>
+
+    <div class="agent-grid">
+      <div class="agent-main">
+        <section id="report" class="card agent-report"><div class="empty">Pick a stock to analyze.</div></section>
+        <section id="deep" class="card agent-deep" hidden></section>
+        <section class="card">
+          <h3>What's coming (be ready for both outcomes)</h3>
+          <div id="coming"></div>
+        </section>
+        <div class="agent-two">
+          <section class="card"><h3><span class="up">▲</span> Good signs</h3><ul id="good" class="sign-list"></ul></section>
+          <section class="card"><h3><span class="down">▼</span> Bad signs and risks</h3><ul id="bad" class="sign-list"></ul></section>
+        </div>
+        <section class="card">
+          <h3>Plan for each scenario</h3>
+          <div id="scenarios" class="scenarios"></div>
+        </section>
+        <section class="card">
+          <h3>The business in numbers (fundamentals)</h3>
+          <div id="fund"></div>
+        </section>
+        <section class="card">
+          <h3>Latest news and company announcements</h3>
+          <div id="news" class="news-list"></div>
+        </section>
+      </div>
+
+      <aside class="agent-side">
+        <section class="card">
+          <h3>My track record (am I worth listening to?)</h3>
+          <div id="scorecard"></div>
+        </section>
+        <section class="card">
+          <h3>Lessons I follow now (learned from mistakes)</h3>
+          <div id="lessons"></div>
+        </section>
+        <section class="card">
+          <h3>My recent mistakes and why they happened</h3>
+          <div id="mistakes"></div>
+        </section>
+        <section class="card">
+          <h3>Radar: coming up on your watchlist</h3>
+          <div id="radar"><div class="muted small">Loading…</div></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="disclaimer">
+    The agent's outlooks are educated estimates from public data, not guarantees or personal financial advice. Always use a stop-loss.
+    Data: PSE Edge, Yahoo Finance, Google News. Deep research: Claude (Anthropic) with web search.
+  </footer>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="/agent.js"></script>
+</body>
+</html>

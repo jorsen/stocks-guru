@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IPO Center | Stocks Guru</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="page-predictions page-ipos">
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> STOCKS<b>GURU</b></div>
+    <nav class="nav">
+      <a href="/">Trading desk</a>
+      <a href="/agent">Fundamentals agent</a>
+      <a href="/ipos" class="on">IPOs</a>
+      <a href="/predictions">Predictions</a>
+      <a href="/vul">VUL planner</a>
+    </nav>
+    <div class="top-right">
+      <span id="updated" class="muted small"></span>
+      <button id="refreshBtn" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <main class="pred-wrap">
+    <section class="pred-intro">
+      <h1>IPO center (companies selling shares to the public for the first time)</h1>
+      <p class="muted">
+        An <b>IPO</b> (Initial Public Offering) is when a private company first lists on the stock market.
+        New stocks have no price history yet, so instead of chart signals each IPO is rated with a professional <b>IPO checklist</b>:
+        deal size, exchange quality, how much insiders are selling, valuation, and how recent IPOs have performed.
+        Once an IPO starts trading, its chart is analyzed too.
+      </p>
+    </section>
+
+    <section class="ipo-top">
+      <div class="card" id="moodCard"></div>
+      <div class="card">
+        <h3>What the ratings mean</h3>
+        <div class="kv legend-actions">
+          <div><span class="act buy">▲ BUY</span><span>Already trading, the chart is bullish and it holds above its IPO price.</span></div>
+          <div><span class="act consider">✔ CONSIDER</span><span>A quality deal. Buy a small starter position after the first days settle.</span></div>
+          <div><span class="act watch">👁 WATCH</span><span>Filed only, but looks promising on paper. Check back when it sets a price.</span></div>
+          <div><span class="act wait">⏸ WAIT</span><span>Let it trade for a few weeks before deciding.</span></div>
+          <div><span class="act avoid">✕ AVOID</span><span>Too many red flags, or a shell company (SPAC).</span></div>
+        </div>
+      </div>
+      <div class="card ph-note">
+        <h3>Philippine IPOs (PSE)</h3>
+        <p>The PSE doesn't publish a free IPO feed that apps can read, so upcoming Philippine IPOs aren't listed here.
+          Check <b>pse.com.ph</b> or your broker for offer periods. Once a new PSE stock starts trading, search for it on the
+          <a href="/">trading desk</a> (e.g. <i>"XYZ.PS"</i>) to get the full analysis.</p>
+        <p class="muted small">Retail tip: on the PSE, IPO shares are usually ordered through your broker or the PSE EASy system during the offer period, at the fixed offer price.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="pred-filters">
+        <div class="seg" id="tabSeg">
+          <button data-v="upcoming">Upcoming (pricing soon)</button>
+          <button data-v="recent" class="on">Recently listed (last 3 months)</button>
+          <button data-v="filed">Just filed (may IPO later)</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="hideSpac" checked /> Hide SPACs (shell companies)</label>
+        <select id="verdictSel" aria-label="Rating">
+          <option value="all">All ratings</option>
+          <option value="BUY">BUY</option>
+          <option value="CONSIDER">CONSIDER</option>
+          <option value="WATCH">WATCH</option>
+          <option value="WAIT">WAIT</option>
+          <option value="AVOID">AVOID</option>
+        </select>
+        <input id="q" type="text" placeholder="Search a company…" />
+      </div>
+      <div id="tabNote" class="muted small tab-note"></div>
+      <div id="grid" class="ipo-grid"></div>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    Most IPOs are volatile in their first months and many end up below their offer price. Size positions small and use a stop-loss.
+    IPO data: Nasdaq IPO calendar (US listings). Prices: Yahoo Finance.
+  </footer>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="/ipos.js"></script>
+</body>
+</html>

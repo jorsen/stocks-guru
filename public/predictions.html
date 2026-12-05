@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Predictions | Stocks Guru</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="page-predictions">
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> STOCKS<b>GURU</b></div>
+    <nav class="nav">
+      <a href="/">Trading desk</a>
+      <a href="/agent">Fundamentals agent</a>
+      <a href="/ipos">IPOs</a>
+      <a href="/predictions" class="on">Predictions</a>
+      <a href="/vul">VUL planner</a>
+    </nav>
+    <div class="top-right">
+      <span id="checked" class="muted small"></span>
+      <button id="refreshBtn" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <main class="pred-wrap">
+    <section class="pred-intro">
+      <h1>Prediction history (every call the app made, and how it turned out)</h1>
+      <p class="muted">
+        Every time the app says <b>BUY</b>, <b>SELL</b> (bet on a fall) or <b>AVOID</b> (stay away), the call is saved here with its exact prices.
+        The app then follows the real price, with no edits after the fact, and marks each call as it plays out:
+        a BUY or SELL <b>wins</b> if it reaches Target 1 (the first profit goal) before the stop-loss (the exit price that caps the loss),
+        and an AVOID call is <b>correct</b> if the price is lower 10 candles later.
+      </p>
+    </section>
+
+    <section class="stat-row" id="stats"></section>
+
+    <section class="pred-grid">
+      <div class="card">
+        <h3>Accuracy by confidence (does "High confidence" really win more?)</h3>
+        <div id="byConf" class="bars"></div>
+      </div>
+      <div class="card">
+        <h3>Accuracy by action (which kind of call works best)</h3>
+        <div id="byAction" class="bars"></div>
+      </div>
+      <div class="card">
+        <h3>Accuracy by market (where the calls work best)</h3>
+        <div id="byMarket" class="bars"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="pred-filters">
+        <div class="seg" id="statusSeg">
+          <button data-v="all" class="on">All</button>
+          <button data-v="active">Active (still playing out)</button>
+          <button data-v="good">Won / Correct</button>
+          <button data-v="bad">Lost / Wrong</button>
+          <button data-v="other">Expired / Timed out</button>
+        </div>
+        <select id="actionSel" aria-label="Action">
+          <option value="all">All actions</option>
+          <option value="BUY">BUY only</option>
+          <option value="SELL">SELL only</option>
+          <option value="AVOID">AVOID only</option>
+        </select>
+        <select id="marketSel" aria-label="Market">
+          <option value="pse" selected>Philippines (PSE)</option>
+          <option value="all">All markets</option>
+          <option value="other">Other markets</option>
+        </select>
+        <input id="q" type="text" placeholder="Search a stock…" />
+      </div>
+      <div class="table-wrap">
+        <table class="pred-table">
+          <thead>
+            <tr>
+              <th>Date (when the call was made)</th>
+              <th>Stock</th>
+              <th>Call</th>
+              <th>Plan (entry price → stop-loss / target)</th>
+              <th>Price now</th>
+              <th>Status</th>
+              <th>Result (gain or loss)</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pred-foot">
+        <span class="muted small">Calls are saved on this computer only, in <code>data/predictions.json</code>.</span>
+        <button id="clearBtn" class="btn danger">Clear history</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    Past results don't guarantee future ones: use this page to judge how far to trust the signals, especially by confidence level and market.
+  </footer>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="/predictions.js"></script>
+</body>
+</html>

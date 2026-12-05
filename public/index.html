@@ -3,28 +3,40 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stocks Guru | Real-time Chart Analysis</title>
+  <title>Stocks Guru | Your Trading Desk</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
+<body class="beginner">
   <header class="topbar">
     <div class="brand"><span class="logo">◆</span> STOCKS<b>GURU</b></div>
+    <nav class="nav">
+      <a href="/" class="on">Trading desk</a>
+      <a href="/agent">Fundamentals agent</a>
+      <a href="/ipos" data-tip="Upcoming and new IPOs (companies just joining the stock market), each rated good or bad to buy.">IPOs</a>
+      <a href="/predictions" data-tip="Every BUY / SELL / AVOID call the app made, and whether it came true.">Predictions</a>
+      <a href="/vul" data-tip="Plan where your monthly VUL premium goes. English or Tagalog.">VUL planner</a>
+    </nav>
     <div class="search">
-      <input id="search" type="text" placeholder="Search any stock worldwide: AAPL, Toyota, Reliance, HSBC…" autocomplete="off" spellcheck="false" />
+      <input id="search" type="text" placeholder="Find a stock: Jollibee, SM, Apple, Toyota…  (press / )" autocomplete="off" spellcheck="false" />
       <div id="searchResults" class="search-results" hidden></div>
     </div>
     <div class="top-right">
-      <label class="refresh">Refresh
+      <div class="seg mode-seg" id="modeSeg" data-tip="Beginner shows a simple chart and plain-English guidance. Pro adds RSI/MACD panels, indicator tables and the full backtest.">
+        <button data-mode="beginner">Beginner</button>
+        <button data-mode="pro">Pro</button>
+      </div>
+      <label class="refresh" data-tip="How often prices and signals update.">
         <select id="refreshSel">
-          <option value="5">5s</option>
-          <option value="10" selected>10s</option>
-          <option value="30">30s</option>
-          <option value="60">60s</option>
+          <option value="5">Live · 5s</option>
+          <option value="10" selected>Live · 10s</option>
+          <option value="30">Every 30s</option>
+          <option value="60">Every 60s</option>
           <option value="0">Paused</option>
         </select>
       </label>
-      <span id="liveDot" class="live-dot" title="Live updates"></span>
+      <span id="liveDot" class="live-dot" data-tip="Green and pulsing = market open, prices updating live."></span>
       <span id="clock" class="clock"></span>
+      <button id="helpBtn" class="icon-btn" data-tip="Guide and glossary">?</button>
     </div>
   </header>
 
@@ -32,32 +44,33 @@
     <!-- LEFT: Scanner -->
     <aside class="panel scanner">
       <div class="panel-head">
-        <h2>Opportunity Scanner</h2>
+        <h2>Today's Opportunities</h2>
         <span id="scanStatus" class="muted small"></span>
       </div>
       <div class="scan-controls">
         <select id="presetSel" aria-label="Market"></select>
-        <select id="scanTf" aria-label="Scanner timeframe">
-          <option value="1d">Swing (Daily)</option>
-          <option value="1h">Short-term (1H)</option>
-          <option value="15m">Intraday (15m)</option>
-          <option value="1wk">Position (Weekly)</option>
+        <select id="scanTf" aria-label="Trading style" data-tip="Your trading style. Swing = hold days to weeks (best for most people). Short-term and intraday = hours. Position = weeks to months.">
+          <option value="1d">Swing (days–weeks)</option>
+          <option value="1h">Short-term (hours–days)</option>
+          <option value="15m">Intraday (same day)</option>
+          <option value="1wk">Position (weeks–months)</option>
         </select>
       </div>
       <div class="scan-controls">
         <div class="seg" id="dirFilter">
           <button data-v="all" class="on">All</button>
-          <button data-v="long">Longs</button>
-          <button data-v="short">Shorts</button>
+          <button data-v="long">Buy ideas</button>
+          <button data-v="short">Sell ideas</button>
         </div>
         <select id="sortSel" aria-label="Sort">
-          <option value="edge">Sort: Best opportunity</option>
-          <option value="score">Sort: Signal strength</option>
-          <option value="gain">Sort: Potential gain</option>
-          <option value="chg">Sort: Day change</option>
+          <option value="edge">Best setups first</option>
+          <option value="score">Strongest signal</option>
+          <option value="gain">Biggest gain</option>
+          <option value="chg">Top movers today</option>
         </select>
       </div>
-      <div class="scan-head"><span>Symbol</span><span>Price / Chg</span><span>Signal</span><span>Upside</span></div>
+      <div class="scan-hint muted small">Ranked by reward vs. risk (possible gain vs. possible loss). Click any stock for its trade plan.</div>
+      <div class="scan-head"><span>Stock</span><span>Price</span><span>Action</span><span data-tip="How much the stock could gain (or fall, for sell ideas) if it reaches Target 1.">Potential (gain)</span></div>
       <div id="scanList" class="scan-list"></div>
     </aside>
 
@@ -67,7 +80,7 @@
         <div class="sym-id">
           <div class="sym-line">
             <h1 id="symTitle">—</h1>
-            <button id="starBtn" class="star" title="Add to My Watchlist">☆</button>
+            <button id="starBtn" class="star" data-tip="Add to / remove from My Watchlist">☆</button>
             <span id="mktState" class="badge"></span>
           </div>
           <div id="symName" class="muted"></div>
@@ -79,7 +92,7 @@
         <div class="sym-stats" id="symStats"></div>
       </div>
       <div class="chart-toolbar">
-        <div class="seg" id="tfSeg">
+        <div class="seg" id="tfSeg" data-tip="Each candle = one period. 1D = one day per candle.">
           <button data-tf="1m">1m</button>
           <button data-tf="5m">5m</button>
           <button data-tf="15m">15m</button>
@@ -88,13 +101,13 @@
           <button data-tf="1wk">1W</button>
         </div>
         <div class="toggles" id="toggles">
-          <label><input type="checkbox" data-k="ema20" checked /><i style="background:#0ea5e9"></i>EMA 20</label>
-          <label><input type="checkbox" data-k="ema50" checked /><i style="background:#d97706"></i>EMA 50</label>
-          <label><input type="checkbox" data-k="ema200" checked /><i style="background:#8b5cf6"></i>EMA 200</label>
-          <label><input type="checkbox" data-k="vwap" checked /><i style="background:#db2777"></i>VWAP</label>
-          <label><input type="checkbox" data-k="bb" /><i class="dash"></i>Bollinger</label>
-          <label><input type="checkbox" data-k="levels" checked /><i style="background:#94a3b8"></i>S/R levels</label>
-          <label><input type="checkbox" data-k="plan" checked /><i style="background:#22c55e"></i>Trade plan</label>
+          <label data-tip="Exponential moving averages: the short (20) and medium (50) trend. Price above them = uptrend."><input type="checkbox" data-k="ema20" /><i style="background:#0ea5e9"></i>EMA 20 (short-term average)</label>
+          <label data-tip="50-period average: the medium-term trend."><input type="checkbox" data-k="ema50" /><i style="background:#d97706"></i>EMA 50 (medium-term average)</label>
+          <label class="pro-only" data-tip="200-period average: the long-term trend. Big funds watch this line."><input type="checkbox" data-k="ema200" /><i style="background:#8b5cf6"></i>EMA 200 (long-term average)</label>
+          <label class="pro-only" data-tip="Volume-weighted average price for today's session (intraday only)."><input type="checkbox" data-k="vwap" /><i style="background:#db2777"></i>VWAP (today's average price)</label>
+          <label class="pro-only" data-tip="Bollinger Bands: a volatility envelope. Price outside the bands is stretched."><input type="checkbox" data-k="bb" /><i class="dash"></i>Bollinger (normal price range)</label>
+          <label data-tip="Dotted lines are price floors (support, S) and ceilings (resistance, R) where price turned before. ×N = how many times."><input type="checkbox" data-k="levels" /><i style="background:#94a3b8"></i>Support / Resistance (price floors / ceilings)</label>
+          <label data-tip="Shows your entry, stop-loss and targets on the chart."><input type="checkbox" data-k="plan" /><i style="background:#22c55e"></i>Trade plan (buy, stop &amp; profit prices)</label>
         </div>
       </div>
       <div class="chart-wrap">
@@ -104,57 +117,116 @@
       </div>
     </section>
 
-    <!-- RIGHT: Analysis -->
+    <!-- RIGHT: Guidance -->
     <aside class="panel analysis">
-      <div class="signal-card" id="signalCard">
-        <div class="signal-top">
-          <div>
-            <div class="muted small">Technical verdict · <span id="tfLabel">Daily</span></div>
-            <div id="signalLabel" class="signal-label">—</div>
-          </div>
-          <div class="grade-box"><div class="muted small">Setup grade</div><div id="grade" class="grade">-</div></div>
+      <section class="action-card" id="actionCard">
+        <div class="muted small">What to do now · <span id="tfLabel">Daily</span> chart</div>
+        <div class="action-top">
+          <div id="actionWord" class="action-word">—</div>
+          <div id="confidence" class="confidence"></div>
         </div>
-        <div class="gauge" aria-hidden="true"><div class="gauge-mid"></div><div id="gaugeNeedle" class="gauge-needle"></div></div>
-        <div class="gauge-scale"><span>Strong sell</span><span id="scoreTxt">Score 0</span><span>Strong buy</span></div>
-        <div id="components" class="components"></div>
-      </div>
+        <div id="rugBanner" class="rug-banner" hidden></div>
+        <div id="actionHeadline" class="action-headline"></div>
+        <ol id="actionSteps" class="steps"></ol>
+        <div id="actionContext" class="context"></div>
+        <div class="why-box">
+          <div class="why-title">Why</div>
+          <ul id="actionWhy" class="notes"></ul>
+        </div>
+      </section>
 
-      <section class="card">
-        <h3>Trade Plan <span id="planDir" class="pill"></span></h3>
-        <div id="planBody" class="plan"></div>
+      <section class="card fund-card" id="fundCard">
+        <h3>Fundamentals agent (the business &amp; news behind it) <span class="tip-i" data-tip="The agent reads the company's profits, growth, debt and valuation, the latest news and upcoming events, and learns from its past mistakes. Open the full report for what's coming and how to be ready.">?</span></h3>
+        <div id="fundBody" class="muted small">Loading…</div>
+        <div class="foot">
+          <label data-tip="Pop-up, sound and desktop notification for big good/bad news (last 24 hours) and events in the next 2 days, on your watchlist and the open stock."><input type="checkbox" id="newsOn" /> Notify me: big news &amp; events</label>
+          <a id="fundLink" href="/agent">Full report →</a>
+        </div>
       </section>
 
       <section class="card">
-        <h3>Position Sizer</h3>
+        <h3>Signal strength (how strong the buy/sell signal is) <span class="tip-i" data-tip="Combines trend, momentum, volume and chart structure into one score from -100 (very bearish) to +100 (very bullish). Beyond ±20 is a usable signal.">?</span></h3>
+        <div class="signal-top">
+          <div id="signalLabel" class="signal-label">—</div>
+          <div class="grade-box pro-only"><div class="muted small" data-tip="A = strong signal with reward at least 2× the risk. B = good. C = weak. D = reward smaller than risk.">Setup grade (trade quality)</div><div id="grade" class="grade">-</div></div>
+        </div>
+        <div class="gauge" aria-hidden="true"><div class="gauge-mid"></div><div id="gaugeNeedle" class="gauge-needle"></div></div>
+        <div class="gauge-scale"><span>Strong sell</span><span id="scoreTxt">Score 0</span><span>Strong buy</span></div>
+        <div id="components" class="components pro-only"></div>
+      </section>
+
+      <section class="card">
+        <h3>Position size calculator (how many shares to buy) <span class="tip-i" data-tip="Pros never risk more than 1–2% of their account on one trade. This works out how many shares to buy so that, if the stop-loss hits, you only lose that amount.">?</span></h3>
         <div class="sizer">
-          <label>Account <input id="acct" type="number" min="0" step="100" value="10000" /></label>
-          <label>Risk / trade % <input id="riskPct" type="number" min="0.1" max="10" step="0.1" value="1" /></label>
+          <label>Your account (total trading money) <input id="acct" type="number" min="0" step="1000" value="10000" /></label>
+          <label>Max risk per trade % (most you're willing to lose on one trade) <input id="riskPct" type="number" min="0.1" max="10" step="0.1" value="1" /></label>
         </div>
         <div id="sizerOut" class="kv"></div>
       </section>
 
       <section class="card">
-        <h3>Broker's Notes</h3>
+        <h3>Price alerts (notify me at a price) <span class="tip-i" data-tip="Get a pop-up and sound when a stock reaches a price. Alerts work while this page is open (any tab).">?</span></h3>
+        <div class="alert-add">
+          <input id="alertPrice" type="number" step="any" placeholder="Alert price" />
+          <button id="alertAddBtn" class="btn">Add alert</button>
+        </div>
+        <div id="alertList" class="alert-list"></div>
+      </section>
+
+      <section class="card" id="rugCard">
+        <h3>Rug-pull alerts (warn me before a crash) <span class="tip-i" data-tip="A rug pull is when insiders or promoters push a price up, then sell everything and crash it. The app watches your watchlist, the scanner list, the open stock and your price alerts for the footprints: a fast run-up on unusual volume, a spike that gets sold off, quiet selling near the top, crash days and gap downs. You get a pop-up, a sound and a desktop notification while this page is open (any tab). Warning signs are not proof.">?</span></h3>
+        <div class="rug-ctrl">
+          <label class="rug-on"><input type="checkbox" id="rugOn" /> Notify me</label>
+          <select id="rugLevel" aria-label="When to notify">
+            <option value="elevated">Warning signs and high risk</option>
+            <option value="high">High risk only</option>
+          </select>
+        </div>
+        <div id="rugStatus" class="muted small"></div>
+        <div id="rugList" class="rug-list"></div>
+      </section>
+
+      <section class="card pro-only">
+        <h3>Trade plan details (all the numbers) <span id="planDir" class="pill"></span></h3>
+        <div id="planBody" class="plan"></div>
+      </section>
+
+      <section class="card">
+        <h3>Track record on this stock (how past signals performed) <span class="tip-i" data-tip="We replayed these exact rules over the past ~250 candles of this stock: enter as the plan says, exit at the stop or Target 1 (or after 20 candles). Past results do not guarantee future ones, but they show whether the signals have suited this stock.">?</span></h3>
+        <div id="trackBody"></div>
+      </section>
+
+      <section class="card">
+        <h3>Full analysis (all the reasons)</h3>
         <ul id="notes" class="notes"></ul>
       </section>
 
-      <section class="card">
-        <h3>Key Levels</h3>
+      <section class="card pro-only">
+        <h3>Key levels (important price floors &amp; ceilings)</h3>
         <div id="levels" class="levels"></div>
       </section>
 
-      <section class="card">
-        <h3>Indicators</h3>
-        <div id="indicators" class="kv grid2"></div>
+      <section class="card pro-only">
+        <h3>Indicators (chart measurements)</h3>
+        <div id="indicators" class="kv"></div>
       </section>
     </aside>
   </main>
 
   <footer class="disclaimer">
-    Educational tool, not financial advice. Signals come from technical indicators only, ignore fundamentals and news, and can be wrong.
-    Data via Yahoo Finance; some exchanges are delayed 15–20 min. Always use a stop-loss and never risk money you can't afford to lose.
+    Signals are probabilities, not guarantees: even the best traders lose some trades. Always use the stop-loss and size positions with the calculator.
+    Data: Yahoo Finance, PSE Edge and Phisix. Some markets are delayed by about 15 minutes.
   </footer>
 
+  <!-- Welcome / help modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box">
+      <button class="modal-x" id="modalClose" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
   <div id="toasts" class="toasts"></div>
   <script src="/vendor/lightweight-charts.js"></script>
   <script src="/app.js"></script>
